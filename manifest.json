@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "author": "canseyran",
   "license": "MIT",
-  "description": "Paste a color, see it, nudge it, copy it back. Summon Tint and it opens on the color in your clipboard, whatever the notation: hex, rgb(), hsl(), oklch(), lab(), color(display-p3 …), CSS names, Qt's #AARRGGBB and Qt.rgba(), Hyprland's rgba(rrggbbaa), 0xAARRGGBB, GLSL vec4() and plain tuples. Adjust it in a Photoshop-style picker or with OKLCH, RGB or HSL sliders, make it lighter, darker or more saturated in perceptual OKLCH with one key, mix it with another color, and press Enter to copy it back in exactly the notation it came in, or copy it as any other. Keyboard first, with a letter for every section, and just as usable with the mouse. It runs as an ordinary app window beside your editor, follows the clipboard while open, keeps recent colors, follows your theme, stays local, and is fully unloaded when closed.",
+  "description": "Paste a color, see it, nudge it, copy it back. Tint opens on the color in your clipboard, whatever the notation: hex, CSS rgb, hsl, oklch and display-p3, names, Qt's #AARRGGBB, Hyprland's rgba(rrggbbaa), GLSL vec4 and more. Adjust it with a picker or sliders, make it lighter, darker or more saturated in OKLCH, and press Enter to copy it back in the notation it came in. Keyboard first, mouse alike. Follows the clipboard while open, stays local, and unloads when closed.",
   "kinds": [
     "panel"
   ],

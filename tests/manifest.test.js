@@ -26,6 +26,15 @@ test("Tint is a panel only: no service, no bar widget, no keepLoaded (F-9.1, F-9
   assert.match(manifest.description, /^Paste a color, see it, nudge it, copy it back\./)
 })
 
+// The marketplace (plugins.omarchy.org) rejects community manifests whose
+// fields exceed these lengths; `omarchy plugin validate` does not check them.
+test("manifest fields fit the marketplace's limits", () => {
+  const limits = { id: 128, name: 120, version: 64, author: 120, description: 500, license: 120 }
+  for (const [field, limit] of Object.entries(limits))
+    assert.ok(manifest[field].trim().length <= limit, `${field}: ${manifest[field].length} > ${limit}`)
+  assert.equal(manifest.id, manifest.id.toLowerCase())
+})
+
 test("every setting has a title and a description, every option a label", () => {
   for (const key of Object.keys(M.SETTINGS)) {
     assert.equal(typeof catalog["settings." + key], "string", "settings." + key)
