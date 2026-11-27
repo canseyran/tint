@@ -62,6 +62,8 @@ Item {
   property bool helpOpen: false
   // Position in the recent colors while stepping with PgUp/PgDn (-1: none).
   property int historyIndex: -1
+  // The clipboard as it was when a payload color opened Tint (F-1.1a).
+  property string watchSkip: ""
   // The short line at the bottom: what was copied, what went wrong.
   property string status: ""
   property bool statusWarn: false
@@ -140,8 +142,10 @@ Item {
       root.helpOpen = false
       focusControl(Model.openingView(current.settings), 0)
       window.visible = true
-      // No payload color: the clipboard, else the last color used.
+      // No payload color: the clipboard, else the last color used. With
+      // one, only note the clipboard so following it starts from there.
       if (payload.color === "") clipboardOnOpen.running = true
+      else clipboardBaseline.running = true
     } else {
       focusWindow()
     }
@@ -218,6 +222,21 @@ Item {
     }
   }
 
+  // F-1.1a with a payload color: the clipboard is not loaded, but following
+  // starts all the same. wl-paste --watch reports the clipboard it finds at
+  // start; that report is skipped (watchSkip) so it does not replace the
+  // payload color.
+  Process {
+    id: clipboardBaseline
+    command: ["wl-paste", "--no-newline", "--type", "text"]
+    stdout: StdioCollector {
+      onStreamFinished: {
+        root.watchSkip = String(text)
+        if (root.state && root.state.settings.followClipboard) clipboardWatch.running = true
+      }
+    }
+  }
+
   // Ctrl+V outside the input line.
   Process {
     id: pasteRead
@@ -248,6 +267,9 @@ Item {
         var current = root.state
         if (!current || !current.settings.followClipboard) return
         var value = String(text)
+        var skip = root.watchSkip
+        root.watchSkip = ""
+        if (skip !== "" && value === skip) return
         // Tint's own copies, and what is already loaded, are not news.
         if (value.trim() === "" || value === current.lastCopied || value === current.output) return
         if (current.original && value === current.original.text) return
