@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Tint logo">
+  <title>Tint</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2c2f"/>
+      <stop offset="1" stop-color="#17181a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- app tile, as Overdue's -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#tile)"/>
+  <rect x="8.75" y="8.75" width="238.5" height="238.5" rx="55.25" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+
+  <!-- a fan of swatch cards: one hue, stepped lighter in OKLCH, pinned at the bottom left -->
+  <g transform="translate(102 202)">
+    <g transform="rotate(40)">
+      <rect x="-20" y="-130" width="40" height="140" rx="12" fill="#bcd2fb" stroke="#17181a" stroke-width="6"/>
+    </g>
+    <g transform="rotate(20)">
+      <rect x="-20" y="-130" width="40" height="140" rx="12" fill="#7ea8f8" stroke="#17181a" stroke-width="6"/>
+    </g>
+    <g>
+      <rect x="-20" y="-130" width="40" height="140" rx="12" fill="#3b82f6" stroke="#17181a" stroke-width="6"/>
+    </g>
+    <circle cx="0" cy="-8" r="7" fill="#17181a" opacity="0.55"/>
+  </g>
+</svg>
